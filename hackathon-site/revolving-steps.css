@@ -1,0 +1,441 @@
+/* ==========================================================================
+   UDHBHAV 2027 — 3D REVOLVING STEPS & SOLID COLOR KINETIC ARENA
+   Inspired by Reference 3D Stepped Staircase Motion & Editorial Color Blocks
+   Fully Responsive for All Devices (Mobile, Tablet, Desktop, Wide)
+   ========================================================================== */
+
+:root {
+  --rv-bg: #D80000;
+  --rv-text-main: #FFFFFF;
+  --rv-block-front: #000000;
+  --rv-block-text: #D80000;
+  --rv-block-top: #161616;
+  --rv-block-side: #0a0a0a;
+}
+
+.revolving-steps-section {
+  position: relative;
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100vh;
+  background: var(--rv-bg);
+  transition: background 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 24px 60px;
+  box-sizing: border-box;
+}
+
+/* Atmospheric Halftone / Noise Overlay */
+.rv-ambient-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+/* Header & Date Title */
+.rv-header-wrap {
+  position: relative;
+  text-align: center;
+  z-index: 10;
+  max-width: 960px;
+  width: 100%;
+  padding: 0 10px;
+}
+
+.rv-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.rv-pill-star {
+  color: #FFDE59;
+}
+
+.rv-main-title {
+  font-family: var(--font-head, 'Inter', -apple-system, sans-serif);
+  font-size: clamp(2.4rem, 6.5vw, 5.2rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin: 0 0 14px;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  word-break: break-word;
+}
+
+/* Prominent Date Title Banner */
+.rv-date-title-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #000000;
+  color: #ffffff;
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-size: clamp(0.85rem, 2vw, 1.2rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  margin-bottom: 20px;
+  max-width: 100%;
+}
+
+.rv-date-title-banner .rv-date-icon {
+  font-size: 1.2rem;
+  color: #FFDE59;
+}
+
+/* Mode Switcher Tabs for Each Section Down */
+.rv-modes-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  z-index: 10;
+  width: 100%;
+}
+
+.rv-mode-btn {
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.rv-mode-btn:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.rv-mode-btn.active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+}
+
+/* 3D Stage Container */
+.rv-stage-container {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  z-index: 5;
+  margin: 16px 0;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.rv-stage-container:active {
+  cursor: grabbing;
+}
+
+.rv-three-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Interactive Footer Controls Strip */
+.rv-footer-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 10;
+  padding: 0 10px;
+}
+
+.rv-drag-hint {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.rv-controls-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 8px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.rv-ctrl-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  touch-action: manipulation;
+}
+
+.rv-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Embedded Mini Revolving Steps Banner for Down Sections */
+.rv-down-section-banner {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 36px 30px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 32px 0 40px;
+  color: #ffffff;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease;
+}
+
+.rv-down-section-banner.banner-red {
+  background: #D80000;
+}
+
+.rv-down-section-banner.banner-blue {
+  background: #1D4ED8;
+}
+
+.rv-down-section-banner.banner-gold {
+  background: #D97706;
+}
+
+.rv-down-section-banner.banner-green {
+  background: #059669;
+}
+
+.rv-down-section-banner.banner-purple {
+  background: #7C3AED;
+}
+
+.rv-dsb-left {
+  flex: 1 1 360px;
+}
+
+.rv-dsb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.rv-dsb-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin: 0 0 10px;
+  word-break: break-word;
+}
+
+.rv-dsb-date {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rv-dsb-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rv-dsb-cta-btn {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.rv-dsb-cta-btn:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Breakpoint: Tablets (<= 900px) */
+@media (max-width: 900px) {
+  .revolving-steps-section {
+    padding: 70px 20px 45px;
+    min-height: auto;
+  }
+  .rv-stage-container {
+    height: 440px;
+  }
+  .rv-footer-wrap {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .rv-controls-cluster {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Responsive Breakpoint: Mobile Devices (<= 640px) */
+@media (max-width: 640px) {
+  .revolving-steps-section {
+    padding: 50px 14px 35px;
+  }
+  .rv-pill-badge {
+    padding: 6px 14px;
+    font-size: 0.74rem;
+  }
+  .rv-main-title {
+    font-size: clamp(2rem, 9vw, 3.2rem);
+  }
+  .rv-date-title-banner {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+  .rv-modes-toolbar {
+    gap: 6px;
+  }
+  .rv-mode-btn {
+    padding: 8px 12px;
+    font-size: 0.76rem;
+    min-height: 40px;
+  }
+  .rv-stage-container {
+    height: 360px;
+    margin: 8px 0;
+  }
+  .rv-controls-cluster {
+    gap: 4px;
+    padding: 6px 10px;
+  }
+  .rv-ctrl-btn {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+  }
+  .rv-down-section-banner {
+    padding: 24px 18px;
+    margin: 20px 0;
+  }
+  .rv-dsb-title {
+    font-size: 1.4rem;
+  }
+  .rv-dsb-date {
+    font-size: 0.84rem;
+  }
+  .rv-dsb-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Responsive Breakpoint: Small Mobile (<= 400px) */
+@media (max-width: 400px) {
+  .rv-stage-container {
+    height: 300px;
+  }
+  .rv-mode-btn {
+    font-size: 0.72rem;
+    padding: 6px 10px;
+  }
+}

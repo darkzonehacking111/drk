@@ -1,0 +1,14 @@
+# Temporary scratch scripts & logs
+scratch/
+website template samples/
+*.log
+.DS_Store
+Thumbs.db
+.vercel
+ALL_USER_PROMPTS.txt
+USER_PROMPTS_HISTORY.md
+hackathon-site/ALL_USER_PROMPTS.txt
+hackathon-site/USER_PROMPTS_HISTORY.md
+hackathon-site/Code.gs
+hackathon-site/google-apps-script/Code.gs
+

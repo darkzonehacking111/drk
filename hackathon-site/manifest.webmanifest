@@ -1,0 +1,22 @@
+{
+  "name": "UDHBHAV 2K27 — National Hackathon",
+  "short_name": "UDHBHAV 2K27",
+  "description": "36-hour national hackathon hosted by Hack2Skill × Graduate Gateway Club at PIET Jaipur on 28–29 January 2027.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0F17",
+  "theme_color": "#0B0F17",
+  "icons": [
+    {
+      "src": "assets/piet-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/ggc-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

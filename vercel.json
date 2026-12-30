@@ -1,0 +1,44 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "outputDirectory": "hackathon-site",
+  "rewrites": [
+    { "source": "/hackathon-site/(.*)", "destination": "/$1" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/mentor", "destination": "/index.html" },
+    { "source": "/portal", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/theme-reveal", "destination": "/index.html" },
+    { "source": "/theme", "destination": "/index.html" },
+    { "source": "/themereveal", "destination": "/index.html" },
+    { "source": "/standings", "destination": "/index.html" },
+    { "source": "/leaderboard", "destination": "/index.html" },
+    { "source": "/register", "destination": "/index.html" },
+    { "source": "/ticket", "destination": "/index.html" },
+    { "source": "/timeline", "destination": "/index.html" },
+    { "source": "/schedule", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/team", "destination": "/index.html" },
+    { "source": "/sponsors", "destination": "/index.html" },
+    { "source": "/conduct", "destination": "/index.html" },
+    { "source": "/rules", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}

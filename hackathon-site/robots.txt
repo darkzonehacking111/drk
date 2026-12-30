@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /mentor
+Disallow: /Code.gs
+Disallow: /google-apps-script/

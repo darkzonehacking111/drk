@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecting — UDHBHAV 2K27</title>
+  <script>
+    (function () {
+      var routes = {
+        admin: 1, mentor: 1, portal: 1, login: 1,
+        theme: 1, 'theme-reveal': 1, themereveal: 1,
+        standings: 1, leaderboard: 1, register: 1, ticket: 1,
+        timeline: 1, schedule: 1, about: 1, team: 1,
+        sponsors: 1, conduct: 1, rules: 1, contact: 1
+      };
+      var parts = (location.pathname || '').split('/').filter(Boolean);
+      var last = (parts[parts.length - 1] || '').toLowerCase();
+      var base = parts.length > 1 && routes[last] ? '/' + parts.slice(0, -1).join('/') + '/' : '/';
+      var target = routes[last] ? (base + '#' + last) : base;
+      location.replace(target);
+    })();
+  </script>
+</head>
+<body style="background:#0B0F17;color:#fff;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;">
+  <p>Redirecting to UDHBHAV 2K27&hellip; <a href="./index.html" style="color:#ff641f;">Click here</a></p>
+</body>
+</html>
